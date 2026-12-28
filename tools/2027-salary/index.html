@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027년 1월 월급 실수령액 변화 계산기 | HJ 도구함 #01</title>
+  <meta name="description" content="2027년 1월 국민연금 본인 4.75%→5%, 장기요양보험료율 인상 반영. 기준소득월액을 넣으면 2026년 12월 대비 4대보험 본인부담 월 변화액과 연간 차이를 바로 계산해요.">
+  <meta name="theme-color" content="#1B2A49">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HJ 도구함">
+  <meta property="og:title" content="2027년 1월 월급 실수령액 변화 계산기 | HJ 도구함 #01">
+  <meta property="og:description" content="기준소득월액 300만 원이면 국민연금 본인부담 월 +7,500원. 장기요양보험료까지 더한 1월 4대보험 변화를 바로 확인하세요.">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/design-system.css">
+</head>
+<body data-hj-base="tool" data-hj-tool="01">
+  <a class="hj-skip" href="#main">본문으로 건너뛰기</a>
+  <div data-hj-nav></div>
+
+  <main id="main" class="hj-container hj-main">
+    <section class="hj-hero">
+      <div class="hj-hero-badges">
+        <span class="hj-badge">#01</span>
+        <span class="hj-badge hj-badge-soft">2027.01.01 시행 법령 기준</span>
+      </div>
+      <h1>2027년 1월 월급 실수령액 변화 계산기</h1>
+      <p class="hj-hero-sub">국민연금 10%와 장기요양보험료율 인상으로, 1월 4대보험 본인부담이 12월보다 얼마나 달라지는지 계산해요.</p>
+    </section>
+
+    <!-- 1. 입력 -->
+    <section class="hj-section hj-card" aria-labelledby="input-title">
+      <h2 class="hj-card-title" id="input-title"><span class="hj-step">1</span>금액 입력</h2>
+      <p class="hj-card-desc">입력하는 즉시 아래 결과가 바뀌어요.</p>
+
+      <div class="hj-seg" role="radiogroup" aria-label="입력 방식">
+        <label><input type="radio" name="mode" value="base" checked><span>기준소득월액으로 입력</span></label>
+        <label><input type="radio" name="mode" value="gross"><span>세전 월급으로 입력</span></label>
+      </div>
+
+      <label class="hj-field-label" for="amount"><span id="amount-label">국민연금 기준소득월액</span><span class="hj-field-hint" id="amount-hint">급여명세서의 국민연금 산정 기준</span></label>
+      <div class="money-input">
+        <input id="amount" type="text" value="3,000,000" aria-describedby="amount-readout">
+        <span class="unit">원</span>
+      </div>
+      <p class="hj-readout" id="amount-readout">= 300만 원</p>
+
+      <input class="hj-range" id="amount-range" type="range" min="1500000" max="10000000" step="10000" value="3000000" aria-label="금액 슬라이더">
+      <div class="hj-range-scale"><span>150만 원</span><span>1,000만 원</span></div>
+
+      <div class="hj-presets" id="presets" role="group" aria-label="빠른 선택">
+        <button type="button" class="hj-chip" data-preset="2236300">최저임금 223.63만</button>
+        <button type="button" class="hj-chip" data-preset="2500000">250만</button>
+        <button type="button" class="hj-chip" data-preset="3000000" aria-pressed="true">300만</button>
+        <button type="button" class="hj-chip" data-preset="4000000">400만</button>
+        <button type="button" class="hj-chip" data-preset="5000000">500만</button>
+        <button type="button" class="hj-chip" data-preset="6000000">600만</button>
+        <button type="button" class="hj-chip" data-preset="8000000">800만</button>
+      </div>
+
+      <div class="hj-option" id="meal-option" hidden>
+        <label class="hj-check"><input type="checkbox" id="meal-toggle"><span>비과세 식대 빼기</span></label>
+        <div class="hj-option-body" id="meal-body" hidden>
+          <div class="money-input sm">
+            <input id="meal" type="text" value="200,000" aria-label="비과세 식대 금액">
+            <span class="unit">원</span>
+          </div>
+          <small>세전 월급에서 비과세 식대 등 비과세액을 뺀 금액을 보수월액으로 봐요. 기본값은 월 20만 원이에요.</small>
+        </div>
+      </div>
+
+      <p class="hj-note" id="mode-note"></p>
+      <p class="hj-note hj-note-warn" id="cap-note" hidden></p>
+    </section>
+
+    <!-- 2. 결과 KPI -->
+    <section class="hj-section" aria-labelledby="kpi-title">
+      <h2 class="hj-card-title" id="kpi-title" style="margin-bottom:10px"><span class="hj-step">2</span>2027년 1월 변화</h2>
+      <div class="hj-kpis">
+        <div class="hj-kpi hj-kpi-primary is-up">
+          <span class="hj-kpi-label">2027년 1월 4대보험 월 변화액</span>
+          <span class="kpi-value" id="kpi-monthly">+8,320원</span>
+          <span class="hj-kpi-sub">2026년 12월 대비 본인부담</span>
+        </div>
+        <div class="hj-kpi">
+          <span class="hj-kpi-label">연간 누적 차이</span>
+          <span class="kpi-value" id="kpi-annual">+99,840원</span>
+          <span class="hj-kpi-sub">월 변화액 × 12, 단순 환산</span>
+        </div>
+        <div class="hj-kpi">
+          <span class="hj-kpi-label">2027년 예상 월 4대보험 본인부담 총액</span>
+          <span class="kpi-value" id="kpi-total">299,840원</span>
+          <span class="hj-kpi-sub" id="kpi-total-sub">2026년 12월 291,520원</span>
+        </div>
+      </div>
+      <p class="hj-caption">소득세·지방소득세, 수당 변화, 국민연금 보험료 지원은 넣지 않았어요. 그래서 ‘실수령액’은 이 4대보험 변화액만큼 줄어드는 경우로 가정한 참고값이에요.</p>
+    </section>
+
+    <!-- 3. 비교표 -->
+    <section class="hj-section hj-card" aria-labelledby="table-title">
+      <h2 class="hj-card-title" id="table-title"><span class="hj-step">3</span>항목별 비교</h2>
+      <p class="hj-card-desc" id="basis-desc">본인부담 기준 · 단위 원</p>
+      <div class="hj-table-wrap">
+        <table class="hj-table">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">2026년 12월</th><th scope="col">2027년 1월</th><th scope="col">월 차이</th><th scope="col">연간 차이</th></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+          <tfoot id="table-foot"></tfoot>
+        </table>
+      </div>
+      <ul class="hj-caption" id="table-notes"></ul>
+    </section>
+
+    <!-- 4. 현실 물가 환산 -->
+    <section class="hj-section hj-card" aria-labelledby="convert-title">
+      <h2 class="hj-card-title" id="convert-title"><span class="hj-step">4</span>현실 물가로 바꾸면?</h2>
+      <p class="hj-convert-lead" id="convert-lead"></p>
+      <div class="hj-convert-grid" id="convert-grid"></div>
+      <div class="hj-convert-annual" id="convert-annual"></div>
+      <p class="hj-caption">아메리카노 4,500원 · 국밥 10,000원 · 치킨 22,000원은 비교를 위한 예시 가격이에요.</p>
+    </section>
+
+    <!-- 5. 저장·공유 -->
+    <section class="hj-section hj-card" aria-labelledby="share-title">
+      <h2 class="hj-card-title" id="share-title"><span class="hj-step">5</span>결과 저장·공유</h2>
+      <p class="hj-card-desc">결과 카드는 1080×1350 PNG로 저장돼요. 휴대폰에서는 공유 창이 열리거나 새 탭에 이미지가 뜨면 길게 눌러 저장하세요.</p>
+      <div class="hj-actions">
+        <button type="button" class="hj-btn hj-btn-primary" id="btn-png">결과 카드 이미지 저장 (PNG)</button>
+        <button type="button" class="hj-btn hj-btn-secondary" id="btn-link">링크 복사</button>
+      </div>
+      <p class="hj-status" id="share-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 기준 안내 -->
+    <section class="hj-section">
+      <details class="hj-acc" open>
+        <summary>계산 기준 안내</summary>
+        <div class="hj-acc-body">
+          <ul>
+            <li><b>국민연금</b>: 사업장가입자 본인 기여금은 기준소득월액의 4.75%(2026년) → 5%(2027년)예요. 총요율 9.5% → 10% 중 절반은 회사가 내요.</li>
+            <li><b>기준소득월액 상·하한</b>: 2026년 7월~2027년 6월분은 하한 41만 원, 상한 659만 원이에요. 12월과 1월에 같은 범위가 적용돼요.</li>
+            <li><b>건강보험</b>: 직장가입자 보험료율 7.19%는 2027년에도 같고, 근로자 본인은 절반인 3.595%를 부담해요.</li>
+            <li><b>장기요양보험</b>: 본인 건강보험료에 2026년 13.14%, 2027년 13.90%를 곱해요. 소득 대비 요율로는 0.9448% → 0.9994%예요.</li>
+            <li><b>고용보험</b>: 실업급여 보험료율 1.8% 중 근로자 몫 0.9%로, 두 해 모두 같게 계산했어요.</li>
+            <li><b>끝자리</b>: 보험료의 10원 미만은 버려요. 세전 월급 입력 방식에서는 연금 기준액을 정할 때 천 원 미만을 버려요.</li>
+            <li>건강보험·고용보험은 연금 기준소득월액과 같은 금액을 보수월액으로 가정해요. 실제 명세서와는 기준 금액이 다를 수 있어요.</li>
+            <li>2027년 장기요양보험료율은 보건복지부가 밝힌 국무회의 의결 내용(2026.12.22 발표)을 기준으로 했어요.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="hj-acc">
+        <summary>공식 출처</summary>
+        <div class="hj-acc-body hj-sources">
+          <ul>
+            <li>국민연금법 제88·90·117조 및 부칙 제20903호 제4조 — <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291347" target="_blank" rel="noopener">국가법령정보센터</a></li>
+            <li>국민연금법 시행령 제3·5조 (기준소득월액, 천 원 미만 절사) — <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=272577" target="_blank" rel="noopener">국가법령정보센터</a></li>
+            <li>보건복지부고시 제2026-31호 국민연금 기준소득월액 하한액과 상한액 — <a href="https://www.law.go.kr/admRulLsInfoR.do?admRulSeq=2100000274228" target="_blank" rel="noopener">국가법령정보센터</a></li>
+            <li>국민건강보험법 제76·107조 — <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280447" target="_blank" rel="noopener">국가법령정보센터</a></li>
+            <li>국민건강보험법 시행령 제44조 (2027.01.01 시행 예정본) — <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289701&amp;efYd=20270101" target="_blank" rel="noopener">국가법령정보센터</a></li>
+            <li>월별 건강보험료액의 상한과 하한에 관한 고시 (2026년 적용 제2025-222호, 2027년 적용 제2026-280호) — <a href="https://www.mohw.go.kr/board.es?mid=a10409020000&amp;bid=0026&amp;act=view&amp;list_no=1493345" target="_blank" rel="noopener">보건복지부</a></li>
+            <li>노인장기요양보험법 제9조 — <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286217" target="_blank" rel="noopener">국가법령정보센터</a></li>
+            <li>노인장기요양보험법 시행령 제4조 (2026년 0.9448%) — <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286011" target="_blank" rel="noopener">국가법령정보센터</a></li>
+            <li>보건복지부 「내년도 장기요양보험료율 0.9994% 확정」 (2026.12.22) — <a href="https://www.mohw.go.kr/board.es?mid=a10503000000&amp;bid=0027&amp;act=view&amp;list_no=1493144" target="_blank" rel="noopener">보건복지부</a></li>
+            <li>고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 제13조, 같은 법 시행령 제12조 — <a href="https://www.law.go.kr/법령/고용보험및산업재해보상보험의보험료징수등에관한법률시행령" target="_blank" rel="noopener">국가법령정보센터</a></li>
+            <li>고용노동부고시 제2026-60호 2027년 적용 최저임금 — <a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000283564" target="_blank" rel="noopener">국가법령정보센터</a></li>
+          </ul>
+          <p>관련 글: <a href="https://blog.naver.com/hj-intel" target="_blank" rel="noopener">HJ 마켓 인텔리전스 블로그에서 국민연금 10% 자세히 보기 ↗</a></p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <div data-hj-footer></div>
+  <script src="../../assets/common.js"></script>
+  <script src="./calc.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
